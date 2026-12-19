@@ -1,17 +1,25 @@
 #Bot
 
 def parse_input(user_input):
+    if not user_input.strip():
+        return "",
+
     cmd, *args = user_input.split()
-    cmd = cmd.strip().lower()
+    cmd = cmd.lower()
     return cmd, *args
 
 def add_contact(args, contacts):
+    if len(args) != 2:
+        return "Enter name and phone number."
+
     name, phone = args
     name = name.lower()
     contacts[name] = phone
     return "Contact added."
 
 def change_contact(args, contacts):
+    if len(args) != 2:
+        return "Enter name and phone number."
     name, phone = args
     name = name.lower()
 
@@ -22,6 +30,8 @@ def change_contact(args, contacts):
         return "Contact not found."
 
 def show_phone(args, contacts):
+    if len(args) != 1:
+        return "Enter contact name."
     name = args[0]
     name = name.lower()
 
