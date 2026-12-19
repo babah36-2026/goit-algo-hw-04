@@ -1,4 +1,7 @@
 #Mod_4_Total_salary
+
+from pathlib import Path
+
 def calculate_salary_stats(file_path):
     total = 0
     count = 0
@@ -28,8 +31,11 @@ def calculate_salary_stats(file_path):
         return 0, 0
 
     return total, average
-total, average = calculate_salary_stats(r"C:\Python\test\Module_4\tabulegram.txt")
 
-print(f"Загальна сума заробітної плати: {total}")
-print(f"Середня заробітна плата: {average}")
-#test
+if __name__ == "__main__":
+    total, average = calculate_salary_stats(
+        Path(__file__).with_name("tabulegram.txt")
+    )
+
+    print(f"Загальна сума заробітної плати: {total}")
+    print(f"Середня заробітна плата: {average}")
