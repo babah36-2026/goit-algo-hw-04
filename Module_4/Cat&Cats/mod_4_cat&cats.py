@@ -1,5 +1,7 @@
 #mod_4_cat&cats
 
+from pathlib import Path
+
 def get_cats_info(path):
     cats = []
 
@@ -31,5 +33,6 @@ def get_cats_info(path):
         print("Неправильний формат даних у файлі")
         return []
 
-cats_info = get_cats_info(r"C:\Python\test\Module_4\Cat&Cats\cats.txt")
-print(cats_info)
+if __name__ == "__main__":
+    cats_info = get_cats_info(Path(__file__).with_name("cats.txt"))
+    print(cats_info)
