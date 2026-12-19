@@ -7,7 +7,7 @@ init()
 def show_tree(path, indent=""):
     for item in path.iterdir():
 
-        if item.name == ".venv":
+        if item.name in (".venv", ".git", ".vscode", ".idea", "__pycache__"):
             continue
 
         if item.is_dir():
@@ -15,7 +15,7 @@ def show_tree(path, indent=""):
             show_tree(item, indent + "    ")
         else:
             print(Fore.GREEN + indent + item.name + Fore.RESET)
-    pass
+    
 
 
 if __name__ == "__main__":
@@ -33,4 +33,8 @@ if __name__ == "__main__":
         print("Вказаний шлях не є директорією")
         sys.exit(1)
 
-    show_tree(path)
+    try:
+        show_tree(path)
+    except OSError as error:
+        print(f"Помилка доступу до директорії: {error}")
+        sys.exit(1)
