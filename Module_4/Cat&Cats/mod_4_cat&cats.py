@@ -6,7 +6,7 @@ def get_cats_info(path):
     try:
         with open(path, "r", encoding="utf-8") as file:
             for line in file:
-                line = line.strip()
+                line = line.rstrip("\r\n")
                 cat_id, name, age = line.split(",")
 
                 cat = {
@@ -21,6 +21,10 @@ def get_cats_info(path):
 
     except FileNotFoundError:
         print("Файл не знайдено")
+        return []
+
+    except OSError:
+        print("Помилка читання файлу")
         return []
 
     except ValueError:

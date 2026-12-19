@@ -32,3 +32,4 @@ total, average = calculate_salary_stats(r"C:\Python\test\Module_4\tabulegram.txt
 
 print(f"Загальна сума заробітної плати: {total}")
 print(f"Середня заробітна плата: {average}")
+#test
